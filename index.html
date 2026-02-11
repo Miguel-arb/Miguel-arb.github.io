@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pregunta especial 💌</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e8b, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.card {
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+h1 { font-size: 7vw; margin-bottom: 15px; }
+p { font-size: 4.5vw; margin-bottom: 25px; }
+
+button {
+    width: 100%;
+    padding: 14px;
+    font-size: 4.5vw;
+    border: none;
+    border-radius: 30px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes { background-color: #ff2e63; color: white; }
+.yes:active { transform: scale(0.95); }
+.no { background-color: white; color: #ff2e63; position: relative; }
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+@media (min-width: 600px) {
+    h1{ font-size:28px; } p{ font-size:18px; } button{ font-size:16px; }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+    <h1>💌 Le tengo una pregunta preciosa 💌</h1>
+    <p>¿Te gustaría salir conmigo este 14 de febrero🫣? 💖</p>
+
+    <button class="yes" onclick="aceptar()">¡Sí! 😍</button>
+    <button class="no" ontouchstart="mover(this)" onmouseover="mover(this)">No 🙈</button>
+</div>
+
+<script>
+function aceptar() {
+    document.body.innerHTML = `
+        <div style="
+            display:flex; flex-direction:column; justify-content:center; align-items:center;
+            height:100vh; text-align:center; background:linear-gradient(135deg,#ff4e8b,#ff9a9e);
+            color:white; padding:20px;">
+            <h1 style="font-size:8vw;">🥰 ¡Gracias por decir que sii, te quiero❤️! 🥰</h1>
+            <p style="font-size:5vw;margin-top:15px;">
+            Espero le gustara, no es mucho pero lo hice con cariño 💕
+            </p>
+        </div>
+    `;
+}
+
+function mover(btn) {
+    const card = document.querySelector(".card");
+    const maxX = card.clientWidth - btn.clientWidth;
+    const maxY = card.clientHeight - btn.clientHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    btn.style.position = "absolute";
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+}
+</script>
+
+</body>
+</html>
